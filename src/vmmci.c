@@ -78,6 +78,12 @@ static irqreturn_t vmmci_interrupt(int irq, void *data)
 		/*
 		 * "vmctl stop" sends a reboot request. During a stop, vmd ends
 		 * the VM at the reset, and does not start it again.
+		 *
+		 * Both calls only queue work that runs the init system's
+		 * reboot or power-off, so they are safe in this hard interrupt
+		 * handler. If that cannot start, the kernel reboots or powers
+		 * off by itself: orderly_reboot() always does this, and true
+		 * asks the same of orderly_poweroff().
 		 */
 		if (cmd == VMMCI_CMD_REBOOT) {
 			dev_info(dev, "the host asks for a reboot (vmctl stop): rebooting\n");
@@ -139,6 +145,11 @@ static int vmmci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	iowrite8(VMMCI_STATUS_ACKNOWLEDGE | VMMCI_STATUS_DRIVER,
 		 v->io + VMMCI_STATUS);
 
+	/*
+	 * Take only ACK. The module does not use the host's time, so it
+	 * leaves out TIMESYNC, and SYNCRTC, with which vmd would also send
+	 * command 3.
+	 */
 	offered = ioread32(v->io + VMMCI_DEV_FEATURES);
 	taken = offered & VMMCI_F_ACK;
 	iowrite32(taken, v->io + VMMCI_DRV_FEATURES);
