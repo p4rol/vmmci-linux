@@ -24,7 +24,13 @@ with dkms, and 10 stop cycles in a row are clean; a stop takes about 28
 seconds on Debian and 46 on Ubuntu. On Debian with Linux 7.4 built with
 KASAN, lockdep and `DEBUG_SHIRQ`, the kernel reports no problem during
 stops, loads and unloads.
-Other systems, kernels and vmd releases are not tested yet.
+
+The module also builds with no warnings against the kernels of older
+releases: Debian 11 (5.10), Oracle Linux 9 and the RHEL family 9 (5.14),
+Ubuntu 22.04 LTS (5.15), Debian 12 (6.1), Alpine 3.20 (`linux-lts`, 6.6)
+and Ubuntu 24.04 LTS (6.8). It has not been run on those yet. Kernels
+older than 5.10 are not supported. Other systems and vmd releases are not
+tested yet.
 
 The module is not part of Linux. You build it against the kernel that you
 run.
@@ -186,6 +192,7 @@ behaviour: `vmctl stop` ends the VM at once.
 | `src/` | The module: `vmmci.c`, its Makefile, and `dkms.conf`. |
 | `docs/device.md` | The device's registers and how vmd uses them. |
 | `tests/build.sh` | Builds the module from clean and fails on any compiler warning. It runs in any guest. |
+| `tests/kernels.sh` | Runs `build.sh` against the kernels of older releases, each in a container of its own system (podman or docker). |
 | `tests/` (other files) | The service that shows a clean stop: see "Check that a stop is clean". |
 | `probe/` | A read-only module that prints the device's registers. Used to check the device on a running VM. |
 
