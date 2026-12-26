@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+# vmmci-canary (OpenRC): at its stop, writes a line to
+# /var/lib/vmmci-canary/log (vmmci-canary-stop). It stops before the local
+# file systems are unmounted. tests/canary-install.sh installs it.
+description="vmmci-linux: records that the shutdown stopped it"
+depend() {
+	need localmount
+}
+start() {
+	ebegin "Starting vmmci-canary"
+	eend 0
+}
+stop() {
+	ebegin "Stopping vmmci-canary"
+	/usr/local/sbin/vmmci-canary-stop
+	eend $?
+}

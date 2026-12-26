@@ -1,0 +1,16 @@
+# vmmci-canary (systemd): at its stop, writes a line to
+# /var/lib/vmmci-canary/log (vmmci-canary-stop). After=local-fs.target, so
+# it stops before the local file systems are unmounted.
+# tests/canary-install.sh installs it.
+[Unit]
+Description=vmmci-linux: records that the shutdown stopped it
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=/usr/local/sbin/vmmci-canary-stop
+
+[Install]
+WantedBy=multi-user.target

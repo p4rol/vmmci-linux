@@ -1,0 +1,9 @@
+#!/bin/sh
+# vmmci-canary-stop: run by the vmmci-canary service when the init system
+# stops it (OpenRC or systemd). Adds one line with this boot's ID to
+# /var/lib/vmmci-canary/log and flushes it. Read the log after the next
+# start: the line is there only if the service was stopped by a normal
+# shutdown, not ended with the VM.
+mkdir -p /var/lib/vmmci-canary
+echo "stopped $(cat /proc/sys/kernel/random/boot_id) $(date +%s)" >> /var/lib/vmmci-canary/log
+sync
