@@ -5,6 +5,8 @@
 # not about the code, and are not counted: "pahole version differs"
 # (Alpine, Ubuntu) and "the compiler differs from the one used to build the
 # kernel" (Ubuntu names its compiler x86_64-linux-gnu-gcc, the same gcc).
+# modinfo is in /sbin or /usr/sbin, which an ordinary user's PATH may lack
+PATH=$PATH:/sbin:/usr/sbin
 here=$(cd "$(dirname "$0")" && pwd)
 dir=${1:-$here/../src}
 cd "$dir" || exit 1
